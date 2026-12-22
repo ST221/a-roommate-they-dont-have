@@ -6,7 +6,7 @@
 
 The fridge writes its owner's dating profile, proudly and from the evidence on its shelves.
 
-> My owner sets healthy boundaries: every yogurt on my top shelf is labeled "NOT YOURS," and they live alone.
+> Good provider, 34, brings home dinner every night, and as his fridge I can confirm every box of it says "Linda, Accounting."
 
 ## Try it
 
@@ -14,4 +14,4 @@ The fridge writes its owner's dating profile, proudly and from the evidence on i
 MAKEFUN_OUTPUT_DIR=./demo python3 main.py; cat ./demo/entry.txt
 ```
 
-The script refuses a blank, multi-line or over-200-character line, writes it to `entry.txt` and reads it back. No dependencies.
+The script refuses anything but one sentence of at most 200 characters in the fridge's own voice, writes it to `entry.txt` and reads it back. No dependencies.
