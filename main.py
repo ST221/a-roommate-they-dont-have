@@ -1,12 +1,12 @@
 """Entry for "Your Fridge Writes Your Dating Profile" on make.fun.
 
-The fridge writes its owner's profile in earnest, the way a proud friend
-would: one flattering claim, one shelf of evidence, and the last words
-give the owner away.
+The fridge vouches for its owner with one flattering claim, offers the
+labels on its top shelf as proof, and the last four words undo it.
 
-Revised once against the judge brief. The first draft took two sentences
-("... They live alone."), and the brief asks for one sentence said in one
-breath, so the reveal now closes a single sentence.
+Second line for this contest. The first one (protein shakes in front of a
+cheesecake) placed in the lower half of the first blind round: its
+punchline took a long clause to arrive. This one keeps the same earnest
+voice and gets to the turn sooner.
 """
 
 import os
@@ -14,19 +14,21 @@ import sys
 
 LIMIT = 200  # the gate takes 1 to 200 characters of UTF-8 text
 LINE = (
-    "Very into fitness: nine protein shakes, lined up in front of a cheesecake"
-    " they swear belongs to a roommate they don't have."
+    "My owner sets healthy boundaries: every yogurt on my top shelf is"
+    " labeled \"NOT YOURS,\" and they live alone."
 )
 
 
 def problem(text):
-    """Returns why the gate would refuse text, or None when it passes."""
+    """Returns why the gate or the brief would refuse text, or None."""
     if not text.strip():
         return "the line is blank"
-    if "\n" in text or "\r" in text:
-        return "the line breaks across more than one line"
+    if len(text.splitlines()) != 1:
+        return "the profile breaks across more than one line"
     if len(text) > LIMIT:
         return "the line has %d characters, more than %d" % (len(text), LIMIT)
+    if text.count('"') % 2:
+        return "a quotation mark is left open"
     return None
 
 
